@@ -1,13 +1,11 @@
 package domain.entities;
 
-import java.util.UUID;
 import domain.enums.Country;
 
-public class Artist {
+public class Artist extends EntityBase {
     
     //#region Private Fields
 
-    private UUID id;
     private String name;
     private Country country;
 
@@ -16,7 +14,7 @@ public class Artist {
     //#region Constructors
 
     private Artist(String name, Country country) {
-        this.id = UUID.randomUUID();
+        super();
         this.name = name;
         this.country = country;
     }
@@ -24,10 +22,6 @@ public class Artist {
     //#endregion
 
     //#region Getters
-
-    public UUID getId() {
-        return id;
-    }
 
     public String getName() {
         return name;

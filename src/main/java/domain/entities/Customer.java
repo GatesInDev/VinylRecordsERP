@@ -1,14 +1,12 @@
 package domain.entities;
 
-import java.util.UUID;
 import domain.valueObjects.Email;
 import domain.valueObjects.PhoneNumber;
 
-public class Customer {
+public class Customer extends EntityBase {
     
     //#region Private Fields
 
-    private UUID id;
     private String name;
     private Email email;
     private PhoneNumber phoneNumber;
@@ -18,7 +16,7 @@ public class Customer {
     //#region Constructors
 
     private Customer(String name, Email email, PhoneNumber phoneNumber) {
-        this.id = UUID.randomUUID();
+        super();
         this.name = name;
         this.email = email;
         this.phoneNumber = phoneNumber;
@@ -27,10 +25,6 @@ public class Customer {
     //#endregion
 
     //#region Getters
-
-    public UUID getId() {
-        return id;
-    }
 
     public String getName() {
         return name;
