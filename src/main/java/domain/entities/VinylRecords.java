@@ -1,14 +1,12 @@
 package domain.entities;
 
-import java.util.UUID;
 import domain.enums.Genre;
 import java.time.Year;
 
-public class VinylRecords {
+public class VinylRecords extends EntityBase {
 
     //#region Private Fields
 
-    private UUID id;
     private String title;
     private Year releaseDate;
     private Genre genre;
@@ -21,7 +19,7 @@ public class VinylRecords {
     //#region Constructors
 
     private VinylRecords(String title, Year releaseDate, Genre genre, double price, int stockQuantity, Artist artist) {
-        this.id = UUID.randomUUID();
+        super();
         this.title = title;
         this.releaseDate = releaseDate;
         this.genre = genre;
@@ -34,9 +32,6 @@ public class VinylRecords {
 
     //#region Getters
 
-    public UUID getId() {
-        return id;
-    }
     public String getTitle() {
         return title;
     }
