@@ -1,0 +1,22 @@
+# Build/output folders
+bin/
+target/
+
+# Serialized domain data files
+*.bin
+
+# IDE / OS
+.idea/
+.vscode/
+*.class
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Maven
+.settings/
+.classpath
+.project
