@@ -1,6 +1,5 @@
 package domain.entities;
 
-import domain.enums.Genre;
 import java.time.Year;
 
 public class VinylRecords extends EntityBase {
@@ -9,7 +8,7 @@ public class VinylRecords extends EntityBase {
 
     private String title;
     private Year releaseDate;
-    private Genre genre;
+    private String genre;
     private double price;
     private int stockQuantity;
     private Artist artist;
@@ -18,7 +17,7 @@ public class VinylRecords extends EntityBase {
 
     //#region Constructors
 
-    private VinylRecords(String title, Year releaseDate, Genre genre, double price, int stockQuantity, Artist artist) {
+    private VinylRecords(String title, Year releaseDate, String genre, double price, int stockQuantity, Artist artist) {
         super();
         this.title = title;
         this.releaseDate = releaseDate;
@@ -38,7 +37,7 @@ public class VinylRecords extends EntityBase {
     public Year getReleaseDate() {
         return releaseDate;
     }
-    public Genre getGenre() {
+    public String getGenre() {
         return genre;
     }
     public double getPrice() {
@@ -75,7 +74,7 @@ public class VinylRecords extends EntityBase {
     /// </example>
     /// <seealso cref="Artist"/>
     /// <seealso cref="Genre"/>
-    public static VinylRecords createVinylRecord(String title, Year releaseDate, Genre genre, double price, int stockQuantity, Artist artist) {
+    public static VinylRecords createVinylRecord(String title, Year releaseDate, String genre, double price, int stockQuantity, Artist artist) {
         
         if (title == null || title.isEmpty()) 
             throw new IllegalArgumentException("Titulo nao pode ser nulo ou vazio.");
@@ -107,7 +106,7 @@ public class VinylRecords extends EntityBase {
     /// <param name="price">The new price of the vinyl record.</param>
     /// <param name="stockQuantity">The new stock quantity of the vinyl record.</param
     /// <param name="artist">The new artist associated with the vinyl record.</param>
-    public void updateVinylRecords(String title, Year releaseDate, Genre genre, double price, int stockQuantity, Artist artist) {
+    public void updateVinylRecords(String title, Year releaseDate, String genre, double price, int stockQuantity, Artist artist) {
         
         if (title == null || title.isEmpty())
             throw new IllegalArgumentException("Titulo nao pode ser nulo ou vazio.");

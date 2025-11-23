@@ -1,19 +1,18 @@
 package domain.entities;
 
-import domain.enums.Country;
 
 public class Artist extends EntityBase {
     
     //#region Private Fields
 
     private String name;
-    private Country country;
+    private String country;
 
     //#endregion
 
     //#region Constructors
 
-    private Artist(String name, Country country) {
+    private Artist(String name, String country) {
         super();
         this.name = name;
         this.country = country;
@@ -27,7 +26,7 @@ public class Artist extends EntityBase {
         return name;
     }
 
-    public Country getCountry() {
+    public String getCountry() {
         return country;
     }
 
@@ -47,7 +46,7 @@ public class Artist extends EntityBase {
     /// <example>
     /// Artist artist = Artist.createArtist("John Doe", Country.USA);
     /// </example>
-    public static Artist createArtist(String name, Country country) {
+    public static Artist createArtist(String name, String country) {
 
         if (name == null || name.isEmpty()) 
             throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");
@@ -68,7 +67,7 @@ public class Artist extends EntityBase {
     /// <example>
     /// artist.updateArtist("Jane Doe", Country.CANADA);
     /// </example>
-    public void updateArtist(String name, Country country) {
+    public void updateArtist(String name, String country) {
 
         if (name == null || name.isEmpty()) 
             throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");

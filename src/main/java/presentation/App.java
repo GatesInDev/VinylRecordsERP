@@ -1,12 +1,8 @@
 package presentation;
 
-import java.util.List;
-import java.util.Scanner;
-
-import application.services.ArtistService;
-import domain.entities.Artist;
-import domain.enums.Country;
-import infrastructure.repositories.ArtistRepository;
+import infrastructure.teclado.Teclado;
+import infrastructure.video.Video;
+import presentation.features.*;
 
 /**
  * Apresentação simples em console (menu) para testar a aplicação
@@ -16,69 +12,33 @@ public class App {
 
     public static void main(String[] args) {
 
-        ArtistRepository repo = new ArtistRepository();
-        ArtistService service = new ArtistService(repo);
-
-        Scanner scanner = new Scanner(System.in);
-
         boolean running = true;
 
         while (running) {
-            System.out.println("\n=== Vinyl Records ERP - Menu Básico ===");
-            System.out.println("1 - Criar Artista");
-            System.out.println("2 - Listar Artistas");
-            System.out.println("0 - Sair");
-            System.out.print("Escolha uma opção: ");
+            Video.cabecalho("Vinyl Records ERP - Menu Básico");
+            Video.mensagem("1 - Criar");
+            Video.mensagem("2 - Listar");
+            Video.mensagem("3- Atualizar");
+            Video.mensagem("4- Deletar");
+            Video.mensagem("0 - Sair");
+            Video.rodape("OPÇOES DO SISTEMA");
+            Video.mensagem("Escolha uma opção: ");
 
-            String option = scanner.nextLine();
-
+            String option = Teclado.readString();
             switch (option) {
                 case "1":
-                    try {
-                        System.out.print("Nome do artista: ");
-                        String name = scanner.nextLine();
-
-                        Country[] countries = Country.values();
-                        System.out.println("Escolha o país (digite o número):");
-                        for (int i = 0; i < countries.length; i++) {
-                            System.out.println(i + " - " + countries[i]);
-                        }
-                        System.out.print("Índice do país: ");
-                        String idxStr = scanner.nextLine();
-                        int idx = Integer.parseInt(idxStr);
-
-                        if (idx < 0 || idx >= countries.length) {
-                            System.out.println("Índice inválido. Operação cancelada.");
-                            break;
-                        }
-
-                        Country country = countries[idx];
-
-                        Artist artist = Artist.createArtist(name, country);
-                        service.save(artist);
-
-                        System.out.println("Artista criado: " + artist);
-                    } catch (Exception ex) {
-                        System.out.println("Erro ao criar artista: " + ex.getMessage());
-                    }
+                    menuCriar.switchCriar(Teclado.readString("Teste:"));
                     break;
 
                 case "2":
-                    try {
-                        List<Artist> artists = service.findAll();
-                        if (artists.isEmpty()) {
-                            System.out.println("Nenhum artista encontrado.");
-                        } else {
-                            System.out.println("--- Artistas cadastrados ---");
-                            for (Artist a : artists) {
-                                System.out.println(a);
-                            }
-                        }
-                    } catch (Exception ex) {
-                        System.out.println("Erro ao listar artistas: " + ex.getMessage());
-                    }
+                    menuListar.switchListar(Teclado.readString("Teste:"));
                     break;
-
+                case "3":
+                    menuAtualizar.switchAtualizar(Teclado.readString("Teste:"));
+                    break;
+                case "4":
+                    menuDeletar.switchDeletar(Teclado.readString("Teste:"));
+                    break;
                 case "0":
                     running = false;
                     break;
@@ -88,7 +48,6 @@ public class App {
             }
         }
 
-        scanner.close();
         System.out.println("Aplicação finalizada.");
     }
 
