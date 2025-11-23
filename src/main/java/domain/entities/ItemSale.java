@@ -1,11 +1,12 @@
 package domain.entities;
 
+import java.util.UUID;
+
 public class ItemSale extends EntityBase {
 
     //#region Private Fields
 
-    private String productName;
-    private Double unitPrice;
+    private UUID vinylRecordId;
     private Integer stockQuantity;
 
     //#endregion
@@ -15,13 +16,11 @@ public class ItemSale extends EntityBase {
     /// <summary>
     /// Private constructor for ItemSale
     /// </summary>
-    /// <param name="productName">Product name</param>
-    /// <param name="unitPrice">Unit price</param>
+    /// <param name="vinylRecordId">VinylRecord UUID reference</param>
     /// <param name="stockQuantity">Quantity in stock</param>
-    private ItemSale(String productName, Double unitPrice, Integer stockQuantity) {
+    private ItemSale(UUID vinylRecordId, Integer stockQuantity) {
         super();
-        this.productName = productName;
-        this.unitPrice = unitPrice;
+        this.vinylRecordId = vinylRecordId;
         this.stockQuantity = stockQuantity;
     }
 
@@ -29,12 +28,8 @@ public class ItemSale extends EntityBase {
 
     //#region Getters
 
-    public String getProductName() {
-        return productName;
-    }
-
-    public Double getUnitPrice() {
-        return unitPrice;
+    public UUID getVinylRecordId() {
+        return vinylRecordId;
     }
 
     public Integer getStockQuantity() {
@@ -48,52 +43,54 @@ public class ItemSale extends EntityBase {
     /// <summary>
     /// Factory method to create a new ItemSale (stock item)
     /// </summary>
-    /// <param name="productName">Product name</param>
-    /// <param name="unitPrice">Unit price</param>
+    /// <param name="vinylRecordId">VinylRecord UUID reference</param>
     /// <param name="stockQuantity">Quantity in stock</param>
     /// <returns>New ItemSale</returns>
     /// <exception cref="IllegalArgumentException">Thrown when validation fails</exception>
     /// <example>
-    /// ItemSale item = ItemSale.createItemSale("Vinyl Record", 59.90, 10);
+    /// ItemSale item = ItemSale.createItemSale(vinylRecord.getId(), 10);
     /// </example>
-    public static ItemSale createItemSale(String productName, Double unitPrice, Integer stockQuantity) {
+    public static ItemSale createItemSale(UUID vinylRecordId, Integer stockQuantity) {
         
-        if (productName == null || productName.isEmpty())
-            throw new IllegalArgumentException("Product name cannot be null or empty");
-
-        if (unitPrice == null || unitPrice < 0)
-            throw new IllegalArgumentException("Unit price cannot be negative");
+        if (vinylRecordId == null)
+            throw new IllegalArgumentException("VinylRecord ID cannot be null");
 
         if (stockQuantity == null || stockQuantity < 0)
             throw new IllegalArgumentException("Stock quantity cannot be negative");
 
-        return new ItemSale(productName, unitPrice, stockQuantity);
+        return new ItemSale(vinylRecordId, stockQuantity);
     }
 
     /// <summary>
-    /// Method to update an existing ItemSale
+    /// Method to update stock quantity
     /// </summary>
-    /// <param name="productName">New product name</param>
-    /// <param name="unitPrice">New unit price</param>
     /// <param name="stockQuantity">New quantity in stock</param>
     /// <exception cref="IllegalArgumentException">Thrown when validation fails</exception>
     /// <example>
-    /// itemSale.updateItemSale("New Name", 69.90, 15);
+    /// itemSale.updateStockQuantity(15);
     /// </example>
-    public void updateItemSale(String productName, Double unitPrice, Integer stockQuantity) {
+    public void updateStockQuantity(Integer stockQuantity) {
         
-        if (productName == null || productName.isEmpty())
-            throw new IllegalArgumentException("Product name cannot be null or empty");
-
-        if (unitPrice == null || unitPrice < 0)
-            throw new IllegalArgumentException("Unit price cannot be negative");
-
         if (stockQuantity == null || stockQuantity < 0)
             throw new IllegalArgumentException("Stock quantity cannot be negative");
 
-        this.productName = productName;
-        this.unitPrice = unitPrice;
         this.stockQuantity = stockQuantity;
+    }
+
+    /// <summary>
+    /// Increases stock quantity by specified amount
+    /// </summary>
+    /// <param name="quantity">Quantity to add to stock</param>
+    /// <exception cref="IllegalArgumentException">Thrown when quantity is invalid</exception>
+    /// <example>
+    /// itemSale.addStock(5);
+    /// </example>
+    public void addStock(Integer quantity) {
+        
+        if (quantity == null || quantity <= 0)
+            throw new IllegalArgumentException("Quantity must be greater than zero");
+
+        this.stockQuantity += quantity;
     }
 
     /// <summary>
@@ -121,8 +118,8 @@ public class ItemSale extends EntityBase {
 
     @Override
     public String toString() {
-        return "ItemSale [ Id: " + id + ", Product: " + productName 
-                + ", Unit Price: " + unitPrice + ", Stock: " + stockQuantity + " ]";
+        return "ItemSale [ Id: " + id + ", VinylRecord ID: " + vinylRecordId 
+                + ", Stock: " + stockQuantity + " ]";
     }
 
     //#endregion

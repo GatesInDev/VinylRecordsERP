@@ -7,6 +7,7 @@ import java.util.UUID;
 import domain.entities.Customer;
 import domain.entities.ItemSale;
 import domain.entities.Sale;
+import domain.entities.VinylRecords;
 import domain.repositories.RepositoryInterface;
 
 /**
@@ -20,6 +21,7 @@ public class PerformSaleService {
     private final RepositoryInterface<Customer> customerRepository;
     private final RepositoryInterface<ItemSale> itemSaleRepository;
     private final RepositoryInterface<Sale> saleRepository;
+    private final RepositoryInterface<VinylRecords> vinylRecordsRepository;
     
     //#endregion
     
@@ -31,13 +33,16 @@ public class PerformSaleService {
     /// <param name="customerRepository">Customer repository</param>
     /// <param name="itemSaleRepository">ItemSale (stock) repository</param>
     /// <param name="saleRepository">Sale repository</param>
+    /// <param name="vinylRecordsRepository">VinylRecords repository</param>
     public PerformSaleService(
             RepositoryInterface<Customer> customerRepository,
             RepositoryInterface<ItemSale> itemSaleRepository,
-            RepositoryInterface<Sale> saleRepository) {
+            RepositoryInterface<Sale> saleRepository,
+            RepositoryInterface<VinylRecords> vinylRecordsRepository) {
         this.customerRepository = customerRepository;
         this.itemSaleRepository = itemSaleRepository;
         this.saleRepository = saleRepository;
+        this.vinylRecordsRepository = vinylRecordsRepository;
     }
     
     //#endregion
@@ -120,20 +125,23 @@ public class PerformSaleService {
         // 2. Verify stock and fetch items
         List<ItemSale> stockItems = verifyStock(itemsToPurchase);
         
-        // 3. Create sale
+        // 3. Get all vinyl records for price calculation
+        List<VinylRecords> allVinylRecords = vinylRecordsRepository.findAll();
+        
+        // 4. Create sale
         Sale sale = Sale.createSale(customerId);
         
-        // 4. Add items to sale
+        // 5. Add items to sale
         for (int i = 0; i < itemsToPurchase.size(); i++) {
             PurchaseItem purchaseItem = itemsToPurchase.get(i);
             ItemSale stockItem = stockItems.get(i);
             sale.addItem(stockItem, purchaseItem.getQuantity());
         }
         
-        // 5. Calculate total value
-        Double totalValue = sale.calculateTotalValue(stockItems);
+        // 6. Calculate total value
+        Double totalValue = sale.calculateTotalValue(stockItems, allVinylRecords);
         
-        // 6. Deduct stock
+        // 7. Deduct stock
         for (int i = 0; i < itemsToPurchase.size(); i++) {
             PurchaseItem purchaseItem = itemsToPurchase.get(i);
             ItemSale stockItem = stockItems.get(i);
@@ -141,7 +149,7 @@ public class PerformSaleService {
             itemSaleRepository.save(stockItem);
         }
         
-        // 7. Persist sale
+        // 8. Persist sale
         saleRepository.save(sale);
         
         System.out.println("Sale completed successfully!");
@@ -195,8 +203,12 @@ public class PerformSaleService {
             if (stockItem == null)
                 throw new RuntimeException("Item not found in stock: " + purchaseItem.getItemSaleId());
             
+            // Get vinyl record info for validation message
+            VinylRecords vinyl = vinylRecordsRepository.findById(stockItem.getVinylRecordId());
+            String itemName = (vinyl != null) ? vinyl.getTitle() : "Unknown";
+            
             if (stockItem.getStockQuantity() < purchaseItem.getQuantity())
-                throw new RuntimeException("Insufficient stock for item: " + stockItem.getProductName() 
+                throw new RuntimeException("Insufficient stock for item: " + itemName 
                     + ". Available: " + stockItem.getStockQuantity() 
                     + ", Requested: " + purchaseItem.getQuantity());
             

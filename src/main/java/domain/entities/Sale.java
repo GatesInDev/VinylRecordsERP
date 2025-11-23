@@ -75,16 +75,29 @@ public class Sale extends EntityBase {
     /// <summary>
     /// Calculates the total value of the sale
     /// </summary>
-    /// <param name="allItems">List of all items to calculate prices</param>
+    /// <param name="allStockItems">List of all stock items</param>
+    /// <param name="allVinylRecords">List of all vinyl records</param>
     /// <returns>Total value</returns>
-    /// <remarks>Requires all items list to calculate based on current prices</remarks>
-    public Double calculateTotalValue(List<ItemSale> allItems) {
+    /// <remarks>Requires both lists to calculate based on vinyl record prices</remarks>
+    public Double calculateTotalValue(List<ItemSale> allStockItems, List<VinylRecords> allVinylRecords) {
         double total = 0.0;
         for (PurchasedItem purchased : purchasedItems) {
-            for (ItemSale item : allItems) {
+            // Find the stock item
+            ItemSale stockItem = null;
+            for (ItemSale item : allStockItems) {
                 if (item.getId().equals(purchased.getItemSaleId())) {
-                    total += item.getUnitPrice() * purchased.getQuantity();
+                    stockItem = item;
                     break;
+                }
+            }
+            
+            if (stockItem != null) {
+                // Find the vinyl record to get the price
+                for (VinylRecords vinyl : allVinylRecords) {
+                    if (vinyl.getId().equals(stockItem.getVinylRecordId())) {
+                        total += vinyl.getPrice() * purchased.getQuantity();
+                        break;
+                    }
                 }
             }
         }
