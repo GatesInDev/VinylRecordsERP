@@ -3,10 +3,10 @@ package domain.exceptions;
 import java.util.UUID;
 
 /**
- * Exception thrown when an item sale (stock item) is not found in the system.
- * Typically used when searching for stock by ID.
+ * Exception thrown when an item sale is not found in the system.
+ * Typically used when searching for an item sale by ID.
  */
-public class ItemSaleNotFoundException extends RuntimeException {
+public class ItemSaleNotFoundException extends Exception {
     
     //#region Constructors
     
@@ -15,7 +15,9 @@ public class ItemSaleNotFoundException extends RuntimeException {
     /// </summary>
     /// <param name="itemSaleId">ID of the item sale that was not found</param>
     public ItemSaleNotFoundException(UUID itemSaleId) {
-        super("Item sale not found in stock with ID: " + itemSaleId);
+        super((itemSaleId != null) 
+            ? "Item sale not found with ID: " + itemSaleId 
+            : "Item sale not found in the system.");
     }
     
     /// <summary>
@@ -23,7 +25,9 @@ public class ItemSaleNotFoundException extends RuntimeException {
     /// </summary>
     /// <param name="message">Custom error message</param>
     public ItemSaleNotFoundException(String message) {
-        super(message);
+        super((message != null && !message.isBlank()) 
+            ? message 
+            : "Item sale not found in the system.");
     }
     
     //#endregion

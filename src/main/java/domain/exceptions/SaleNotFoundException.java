@@ -6,7 +6,7 @@ import java.util.UUID;
  * Exception thrown when a sale is not found in the system.
  * Typically used when searching for a sale by ID.
  */
-public class SaleNotFoundException extends RuntimeException {
+public class SaleNotFoundException extends Exception {
     
     //#region Constructors
     
@@ -15,7 +15,9 @@ public class SaleNotFoundException extends RuntimeException {
     /// </summary>
     /// <param name="saleId">ID of the sale that was not found</param>
     public SaleNotFoundException(UUID saleId) {
-        super("Sale not found with ID: " + saleId);
+        super((saleId != null) 
+            ? "Sale not found with ID: " + saleId 
+            : "Sale not found in the system.");
     }
     
     /// <summary>
@@ -23,7 +25,9 @@ public class SaleNotFoundException extends RuntimeException {
     /// </summary>
     /// <param name="message">Custom error message</param>
     public SaleNotFoundException(String message) {
-        super(message);
+        super((message != null && !message.isBlank()) 
+            ? message 
+            : "Sale not found in the system.");
     }
     
     //#endregion

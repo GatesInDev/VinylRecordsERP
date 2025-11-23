@@ -79,7 +79,7 @@ public class PerformSaleService {
     /// <example>
     /// List<Sale> sales = service.listSalesByCustomer(customerId);
     /// </example>
-    public List<Sale> listSalesByCustomer(UUID customerId) throws RuntimeException {
+    public List<Sale> listSalesByCustomer(UUID customerId) throws CustomerNotFoundException {
         
         if (customerId == null)
             throw new RuntimeException("Customer ID cannot be null");
@@ -121,7 +121,8 @@ public class PerformSaleService {
     /// items.add(new PurchaseItem(itemId2, 1));
     /// Sale sale = service.performSale(customerId, items);
     /// </example>
-    public Sale performSale(UUID customerId, List<PurchaseItem> itemsToPurchase) throws RuntimeException {
+    public Sale performSale(UUID customerId, List<PurchaseItem> itemsToPurchase) 
+            throws CustomerNotFoundException, ItemSaleNotFoundException, VinylRecordNotFoundException, InsufficientStockException {
         
         // 1. Validate customer
         Customer customer = validateCustomer(customerId);
@@ -171,7 +172,7 @@ public class PerformSaleService {
     /// <summary>
     /// Validates if customer exists
     /// </summary>
-    private Customer validateCustomer(UUID customerId) {
+    private Customer validateCustomer(UUID customerId) throws CustomerNotFoundException {
         
         if (customerId == null)
             throw new IllegalArgumentException("Customer ID cannot be null");
@@ -187,7 +188,8 @@ public class PerformSaleService {
     /// <summary>
     /// Verifies stock availability for all items
     /// </summary>
-    private List<ItemSale> verifyStock(List<PurchaseItem> itemsToPurchase) {
+    private List<ItemSale> verifyStock(List<PurchaseItem> itemsToPurchase) 
+            throws ItemSaleNotFoundException, VinylRecordNotFoundException, InsufficientStockException {
         
         if (itemsToPurchase == null || itemsToPurchase.isEmpty())
             throw new IllegalArgumentException("Items to purchase list cannot be empty");

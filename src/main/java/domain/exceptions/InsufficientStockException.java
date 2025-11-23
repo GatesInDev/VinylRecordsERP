@@ -4,7 +4,7 @@ package domain.exceptions;
  * Exception thrown when there is insufficient stock to complete an operation.
  * Typically used in sales operations when requested quantity exceeds available stock.
  */
-public class InsufficientStockException extends RuntimeException {
+public class InsufficientStockException extends Exception {
     
     //#region Constructors
     
@@ -15,7 +15,9 @@ public class InsufficientStockException extends RuntimeException {
     /// <param name="availableQuantity">Quantity available in stock</param>
     /// <param name="requestedQuantity">Quantity requested</param>
     public InsufficientStockException(String itemName, Integer availableQuantity, Integer requestedQuantity) {
-        super("Insufficient stock for item '" + itemName + "'. Available: " + availableQuantity + ", Requested: " + requestedQuantity);
+        super((itemName != null && !itemName.isBlank() && availableQuantity != null && requestedQuantity != null)
+            ? "Insufficient stock for item '" + itemName + "'. Available: " + availableQuantity + ", Requested: " + requestedQuantity
+            : "Insufficient stock for the requested operation.");
     }
     
     /// <summary>
@@ -23,7 +25,9 @@ public class InsufficientStockException extends RuntimeException {
     /// </summary>
     /// <param name="message">Custom error message</param>
     public InsufficientStockException(String message) {
-        super(message);
+        super((message != null && !message.isBlank()) 
+            ? message 
+            : "Insufficient stock for the requested operation.");
     }
     
     //#endregion

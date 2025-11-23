@@ -97,7 +97,7 @@ public class VinylRecordsManagementService {
     /// vinyl.updateVinylRecords(...);
     /// service.updateVinylRecord(vinyl);
     /// </example>
-    public void updateVinylRecord(VinylRecords vinylRecord) {
+    public void updateVinylRecord(VinylRecords vinylRecord) throws VinylRecordNotFoundException {
         
         if (vinylRecord == null)
             throw new IllegalArgumentException("VinylRecord cannot be null");
@@ -124,7 +124,7 @@ public class VinylRecordsManagementService {
     /// <example>
     /// ItemSale stock = service.addStock(vinylId, 10);
     /// </example>
-    public ItemSale addStock(UUID vinylRecordId, Integer quantity) {
+    public ItemSale addStock(UUID vinylRecordId, Integer quantity) throws VinylRecordNotFoundException {
         
         if (vinylRecordId == null)
             throw new IllegalArgumentException("VinylRecord ID cannot be null");
