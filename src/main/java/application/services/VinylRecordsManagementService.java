@@ -5,6 +5,7 @@ import java.util.UUID;
 
 import domain.entities.ItemSale;
 import domain.entities.VinylRecords;
+import domain.exceptions.VinylRecordNotFoundException;
 import domain.repositories.RepositoryInterface;
 
 /**
@@ -90,19 +91,20 @@ public class VinylRecordsManagementService {
     /// Updates an existing vinyl record
     /// </summary>
     /// <param name="vinylRecord">VinylRecord with updated data</param>
-    /// <exception cref="RuntimeException">Thrown when an error occurs</exception>
+    /// <exception cref="VinylRecordNotFoundException">Thrown when vinyl record is not found</exception>
+    /// <exception cref="IllegalArgumentException">Thrown when vinylRecord is null</exception>
     /// <example>
     /// vinyl.updateVinylRecords(...);
     /// service.updateVinylRecord(vinyl);
     /// </example>
-    public void updateVinylRecord(VinylRecords vinylRecord) throws RuntimeException {
+    public void updateVinylRecord(VinylRecords vinylRecord) {
         
         if (vinylRecord == null)
-            throw new RuntimeException("VinylRecord cannot be null");
+            throw new IllegalArgumentException("VinylRecord cannot be null");
         
         VinylRecords existing = vinylRecordsRepository.findById(vinylRecord.getId());
         if (existing == null)
-            throw new RuntimeException("VinylRecord not found: " + vinylRecord.getId());
+            throw new VinylRecordNotFoundException(vinylRecord.getId());
         
         vinylRecordsRepository.save(vinylRecord);
     }
@@ -117,22 +119,23 @@ public class VinylRecordsManagementService {
     /// <param name="vinylRecordId">VinylRecord UUID</param>
     /// <param name="quantity">Quantity to add to stock</param>
     /// <returns>The created or updated ItemSale</returns>
-    /// <exception cref="RuntimeException">Thrown when validation fails or error occurs</exception>
+    /// <exception cref="VinylRecordNotFoundException">Thrown when vinyl record is not found</exception>
+    /// <exception cref="IllegalArgumentException">Thrown when validation fails</exception>
     /// <example>
     /// ItemSale stock = service.addStock(vinylId, 10);
     /// </example>
-    public ItemSale addStock(UUID vinylRecordId, Integer quantity) throws RuntimeException {
+    public ItemSale addStock(UUID vinylRecordId, Integer quantity) {
         
         if (vinylRecordId == null)
-            throw new RuntimeException("VinylRecord ID cannot be null");
+            throw new IllegalArgumentException("VinylRecord ID cannot be null");
         
         if (quantity == null || quantity <= 0)
-            throw new RuntimeException("Quantity must be greater than zero");
+            throw new IllegalArgumentException("Quantity must be greater than zero");
         
         // Validate vinyl record exists
         VinylRecords vinyl = vinylRecordsRepository.findById(vinylRecordId);
         if (vinyl == null)
-            throw new RuntimeException("VinylRecord not found: " + vinylRecordId);
+            throw new VinylRecordNotFoundException(vinylRecordId);
         
         // Check if stock already exists for this vinyl
         ItemSale existingStock = findStockByVinylRecordId(vinylRecordId);
@@ -156,17 +159,18 @@ public class VinylRecordsManagementService {
     /// <param name="vinylRecordId">VinylRecord UUID</param>
     /// <param name="newQuantity">New stock quantity</param>
     /// <returns>The updated ItemSale</returns>
-    /// <exception cref="RuntimeException">Thrown when validation fails or error occurs</exception>
+    /// <exception cref="ItemSaleNotFoundException">Thrown when stock is not found</exception>
+    /// <exception cref="IllegalArgumentException">Thrown when validation fails</exception>
     /// <example>
     /// ItemSale stock = service.updateStock(vinylId, 15);
     /// </example>
-    public ItemSale updateStock(UUID vinylRecordId, Integer newQuantity) throws RuntimeException {
+    public ItemSale updateStock(UUID vinylRecordId, Integer newQuantity) {
         
         if (vinylRecordId == null)
-            throw new RuntimeException("VinylRecord ID cannot be null");
+            throw new IllegalArgumentException("VinylRecord ID cannot be null");
         
         if (newQuantity == null || newQuantity < 0)
-            throw new RuntimeException("Stock quantity cannot be negative");
+            throw new IllegalArgumentException("Stock quantity cannot be negative");
         
         // Find existing stock
         ItemSale stock = findStockByVinylRecordId(vinylRecordId);

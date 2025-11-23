@@ -8,6 +8,10 @@ import domain.entities.Customer;
 import domain.entities.ItemSale;
 import domain.entities.Sale;
 import domain.entities.VinylRecords;
+import domain.exceptions.CustomerNotFoundException;
+import domain.exceptions.InsufficientStockException;
+import domain.exceptions.ItemSaleNotFoundException;
+import domain.exceptions.VinylRecordNotFoundException;
 import domain.repositories.RepositoryInterface;
 
 /**
@@ -167,15 +171,15 @@ public class PerformSaleService {
     /// <summary>
     /// Validates if customer exists
     /// </summary>
-    private Customer validateCustomer(UUID customerId) throws RuntimeException {
+    private Customer validateCustomer(UUID customerId) {
         
         if (customerId == null)
-            throw new RuntimeException("Customer ID cannot be null");
+            throw new IllegalArgumentException("Customer ID cannot be null");
         
         Customer customer = customerRepository.findById(customerId);
         
         if (customer == null)
-            throw new RuntimeException("Customer not found: " + customerId);
+            throw new CustomerNotFoundException(customerId);
         
         return customer;
     }
@@ -183,34 +187,38 @@ public class PerformSaleService {
     /// <summary>
     /// Verifies stock availability for all items
     /// </summary>
-    private List<ItemSale> verifyStock(List<PurchaseItem> itemsToPurchase) throws RuntimeException {
+    private List<ItemSale> verifyStock(List<PurchaseItem> itemsToPurchase) {
         
         if (itemsToPurchase == null || itemsToPurchase.isEmpty())
-            throw new RuntimeException("Items to purchase list cannot be empty");
+            throw new IllegalArgumentException("Items to purchase list cannot be empty");
         
         List<ItemSale> stockItems = new ArrayList<>();
         
         for (PurchaseItem purchaseItem : itemsToPurchase) {
             
             if (purchaseItem.getItemSaleId() == null)
-                throw new RuntimeException("Item ID cannot be null");
+                throw new IllegalArgumentException("Item ID cannot be null");
             
             if (purchaseItem.getQuantity() == null || purchaseItem.getQuantity() <= 0)
-                throw new RuntimeException("Quantity must be greater than zero");
+                throw new IllegalArgumentException("Quantity must be greater than zero");
             
             ItemSale stockItem = itemSaleRepository.findById(purchaseItem.getItemSaleId());
             
             if (stockItem == null)
-                throw new RuntimeException("Item not found in stock: " + purchaseItem.getItemSaleId());
+                throw new ItemSaleNotFoundException(purchaseItem.getItemSaleId());
             
             // Get vinyl record info for validation message
             VinylRecords vinyl = vinylRecordsRepository.findById(stockItem.getVinylRecordId());
-            String itemName = (vinyl != null) ? vinyl.getTitle() : "Unknown";
+            
+            if (vinyl == null)
+                throw new VinylRecordNotFoundException(stockItem.getVinylRecordId());
             
             if (stockItem.getStockQuantity() < purchaseItem.getQuantity())
-                throw new RuntimeException("Insufficient stock for item: " + itemName 
-                    + ". Available: " + stockItem.getStockQuantity() 
-                    + ", Requested: " + purchaseItem.getQuantity());
+                throw new InsufficientStockException(
+                    vinyl.getTitle(),
+                    stockItem.getStockQuantity(),
+                    purchaseItem.getQuantity()
+                );
             
             stockItems.add(stockItem);
         }
