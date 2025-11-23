@@ -33,12 +33,12 @@ public final class PhoneNumber {
     public static PhoneNumber createPhoneNumber(String value) {
 
         if (value == null || value.isEmpty()) 
-            throw new IllegalArgumentException("Telefone nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Phone number cannot be null or empty");
 
         String phoneRegex = "^(\\+\\d{1,3}[- ]?)?\\d{10}$"; // Feito com AI
         
         if (!value.matches(phoneRegex)) 
-            throw new IllegalArgumentException("Formato de telefone invalido");
+            throw new IllegalArgumentException("Invalid phone number format");
 
         return new PhoneNumber(value);
     }

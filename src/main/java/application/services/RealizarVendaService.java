@@ -1,0 +1,188 @@
+package application.services;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+import domain.entities.Customer;
+import domain.entities.ItemSale;
+import domain.entities.Sale;
+import domain.repositories.RepositoryInterface;
+
+/**
+ * Application service to orchestrate the sale process.
+ * Handles validation, stock verification, stock deduction, and persistence.
+ */
+public class RealizarVendaService {
+    
+    //#region Private Fields
+    
+    private final RepositoryInterface<Customer> customerRepository;
+    private final RepositoryInterface<ItemSale> itemSaleRepository;
+    private final RepositoryInterface<Sale> saleRepository;
+    
+    //#endregion
+    
+    //#region Constructors
+    
+    /// <summary>
+    /// Constructor for RealizarVendaService
+    /// </summary>
+    /// <param name="customerRepository">Customer repository</param>
+    /// <param name="itemSaleRepository">ItemSale (stock) repository</param>
+    /// <param name="saleRepository">Sale repository</param>
+    public RealizarVendaService(
+            RepositoryInterface<Customer> customerRepository,
+            RepositoryInterface<ItemSale> itemSaleRepository,
+            RepositoryInterface<Sale> saleRepository) {
+        this.customerRepository = customerRepository;
+        this.itemSaleRepository = itemSaleRepository;
+        this.saleRepository = saleRepository;
+    }
+    
+    //#endregion
+    
+    //#region Public Methods
+    
+    /// <summary>
+    /// Performs a sale transaction
+    /// </summary>
+    /// <param name="customerId">Customer UUID</param>
+    /// <param name="itemsToPurchase">List of items to purchase (ItemSale UUID and quantity)</param>
+    /// <returns>The created and persisted Sale</returns>
+    /// <exception cref="RuntimeException">Thrown when validation fails or insufficient stock</exception>
+    /// <remarks>
+    /// Process:
+    /// 1. Validate customer exists
+    /// 2. Verify stock for each item
+    /// 3. Create sale and add items
+    /// 4. Deduct stock quantities
+    /// 5. Persist sale and updated stock items
+    /// </remarks>
+    /// <example>
+    /// List<PurchaseItem> items = new ArrayList<>();
+    /// items.add(new PurchaseItem(itemId1, 2));
+    /// items.add(new PurchaseItem(itemId2, 1));
+    /// Sale sale = service.performSale(customerId, items);
+    /// </example>
+    public Sale performSale(UUID customerId, List<PurchaseItem> itemsToPurchase) throws RuntimeException {
+        
+        // 1. Validate customer
+        Customer customer = validateCustomer(customerId);
+        
+        // 2. Verify stock and fetch items
+        List<ItemSale> stockItems = verifyStock(itemsToPurchase);
+        
+        // 3. Create sale
+        Sale sale = Sale.createSale(customerId);
+        
+        // 4. Add items to sale
+        for (int i = 0; i < itemsToPurchase.size(); i++) {
+            PurchaseItem purchaseItem = itemsToPurchase.get(i);
+            ItemSale stockItem = stockItems.get(i);
+            sale.addItem(stockItem, purchaseItem.getQuantity());
+        }
+        
+        // 5. Calculate total value
+        Double totalValue = sale.calculateTotalValue(stockItems);
+        
+        // 6. Deduct stock
+        for (int i = 0; i < itemsToPurchase.size(); i++) {
+            PurchaseItem purchaseItem = itemsToPurchase.get(i);
+            ItemSale stockItem = stockItems.get(i);
+            stockItem.deductStock(purchaseItem.getQuantity());
+            itemSaleRepository.save(stockItem);
+        }
+        
+        // 7. Persist sale
+        saleRepository.save(sale);
+        
+        System.out.println("Sale completed successfully!");
+        System.out.println("Customer: " + customer.getName());
+        System.out.println("Total items: " + sale.getPurchasedItems().size());
+        System.out.println("Total value: R$ " + String.format("%.2f", totalValue));
+        
+        return sale;
+    }
+    
+    //#endregion
+    
+    //#region Private Methods
+    
+    /// <summary>
+    /// Validates if customer exists
+    /// </summary>
+    private Customer validateCustomer(UUID customerId) throws RuntimeException {
+        
+        if (customerId == null)
+            throw new RuntimeException("Customer ID cannot be null");
+        
+        Customer customer = customerRepository.findById(customerId);
+        
+        if (customer == null)
+            throw new RuntimeException("Customer not found: " + customerId);
+        
+        return customer;
+    }
+    
+    /// <summary>
+    /// Verifies stock availability for all items
+    /// </summary>
+    private List<ItemSale> verifyStock(List<PurchaseItem> itemsToPurchase) throws RuntimeException {
+        
+        if (itemsToPurchase == null || itemsToPurchase.isEmpty())
+            throw new RuntimeException("Items to purchase list cannot be empty");
+        
+        List<ItemSale> stockItems = new ArrayList<>();
+        
+        for (PurchaseItem purchaseItem : itemsToPurchase) {
+            
+            if (purchaseItem.getItemSaleId() == null)
+                throw new RuntimeException("Item ID cannot be null");
+            
+            if (purchaseItem.getQuantity() == null || purchaseItem.getQuantity() <= 0)
+                throw new RuntimeException("Quantity must be greater than zero");
+            
+            ItemSale stockItem = itemSaleRepository.findById(purchaseItem.getItemSaleId());
+            
+            if (stockItem == null)
+                throw new RuntimeException("Item not found in stock: " + purchaseItem.getItemSaleId());
+            
+            if (stockItem.getStockQuantity() < purchaseItem.getQuantity())
+                throw new RuntimeException("Insufficient stock for item: " + stockItem.getProductName() 
+                    + ". Available: " + stockItem.getStockQuantity() 
+                    + ", Requested: " + purchaseItem.getQuantity());
+            
+            stockItems.add(stockItem);
+        }
+        
+        return stockItems;
+    }
+    
+    //#endregion
+    
+    //#region Inner Class
+    
+    /// <summary>
+    /// Represents an item to be purchased
+    /// </summary>
+    public static class PurchaseItem {
+        private final UUID itemSaleId;
+        private final Integer quantity;
+        
+        public PurchaseItem(UUID itemSaleId, Integer quantity) {
+            this.itemSaleId = itemSaleId;
+            this.quantity = quantity;
+        }
+        
+        public UUID getItemSaleId() {
+            return itemSaleId;
+        }
+        
+        public Integer getQuantity() {
+            return quantity;
+        }
+    }
+    
+    //#endregion
+}

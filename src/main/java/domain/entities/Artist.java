@@ -50,10 +50,10 @@ public class Artist extends EntityBase {
     public static Artist createArtist(String name, Country country) {
 
         if (name == null || name.isEmpty()) 
-            throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Name cannot be null or empty");
 
         if (country == null || country.toString().isEmpty())
-            throw new IllegalArgumentException("Pais nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Country cannot be null or empty");
 
         return new Artist(name, country);
     }
@@ -71,10 +71,10 @@ public class Artist extends EntityBase {
     public void updateArtist(String name, Country country) {
 
         if (name == null || name.isEmpty()) 
-            throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Name cannot be null or empty");
 
         if (country == null || country.toString().isEmpty())
-            throw new IllegalArgumentException("Pais nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Country cannot be null or empty");
 
         this.name = name;
         this.country = country;
@@ -86,7 +86,7 @@ public class Artist extends EntityBase {
 
     @Override
     public String toString() {
-        return "Artist [ Id: " + id + ", Nome: " + name + ", Pais: " + country + " ]";
+        return "Artist [ Id: " + id + ", Name: " + name + ", Country: " + country + " ]";
     }
 
     //#endregion

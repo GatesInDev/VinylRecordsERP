@@ -58,13 +58,13 @@ public class Customer extends EntityBase {
     public static Customer createCustomer(String name, Email email, PhoneNumber phoneNumber) {
 
         if (name == null || name.isEmpty()) 
-            throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Name cannot be null or empty");
 
         if (email == null || email.toString().isEmpty())
-            throw new IllegalArgumentException("Email nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Email cannot be null or empty");
 
         if (phoneNumber == null || phoneNumber.toString().isEmpty())
-            throw new IllegalArgumentException("Telefone nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Phone number cannot be null or empty");
 
         return new Customer(name, email, phoneNumber);
     }
@@ -83,13 +83,13 @@ public class Customer extends EntityBase {
     public void updateCustomer(String name, Email email, PhoneNumber phoneNumber) {
 
         if (name == null || name.isEmpty()) 
-            throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Name cannot be null or empty");
 
         if (email == null || email.toString().isEmpty())
-            throw new IllegalArgumentException("Email nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Email cannot be null or empty");
 
         if (phoneNumber == null || phoneNumber.toString().isEmpty())
-            throw new IllegalArgumentException("Telefone nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Phone number cannot be null or empty");
 
         this.name = name;
         this.email = email;

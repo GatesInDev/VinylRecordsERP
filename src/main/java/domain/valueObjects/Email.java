@@ -33,12 +33,12 @@ public final class Email {
     public static Email createEmail(String value) {
 
         if (value == null || value.isEmpty()) 
-            throw new IllegalArgumentException("Email nao deve ser nulo ou vazio");
+            throw new IllegalArgumentException("Email cannot be null or empty");
 
         String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"; // Feito com AI
         
         if (!value.matches(emailRegex)) 
-            throw new IllegalArgumentException("Formato de email invalido");
+            throw new IllegalArgumentException("Invalid email format");
 
         return new Email(value);
     }
