@@ -115,21 +115,25 @@ public abstract class RepositoryBase<R> implements RepositoryInterface<R> {
             throw new RuntimeException("File not found: " + filename);
         }
 
-        try (ObjectInputStream inputStream = new ObjectInputStream(new FileInputStream(filePath))){
-
-            List<R> entities = (ArrayList<R>) inputStream.readObject();
+        try {
+            List<R> entities = findAll();
             
-            for (R entity : entities) {
+            boolean removed = entities.removeIf(entity -> {
                 if (entity instanceof EntityBase) {
                     EntityBase baseEntity = (EntityBase) entity;
-                    if (baseEntity.getId().equals(id)) {
-                        entities.remove(entity);
-                    }
+                    return baseEntity.getId().equals(id);
+                }
+                return false;
+            });
+
+            if (removed) {
+                try (ObjectOutputStream outputStream = new ObjectOutputStream(new FileOutputStream(filename))) {
+                    outputStream.writeObject(entities);
                 }
             }
         }
         catch (Exception e){
-            throw new RuntimeException("Error reading entities from file: " + e.getMessage());
+            throw new RuntimeException("Error deleting entity: " + e.getMessage());
         }
     }
     
