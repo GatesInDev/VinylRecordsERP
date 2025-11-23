@@ -35,7 +35,7 @@ public final class Email {
         if (value == null || value.isEmpty()) 
             throw new IllegalArgumentException("Email cannot be null or empty");
 
-        String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"; // Feito com AI
+        String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"; // Generated with AI
         
         if (!value.matches(emailRegex)) 
             throw new IllegalArgumentException("Invalid email format");

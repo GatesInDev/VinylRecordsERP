@@ -1,6 +1,6 @@
 package domain.enums;
 
-public enum Genre { // Mockado com AI
+public enum Genre { // Generated with AI
     ROCK,
     SOFT_ROCK,
     CLASSIC_ROCK,

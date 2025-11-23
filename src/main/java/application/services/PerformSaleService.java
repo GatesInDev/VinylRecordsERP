@@ -13,7 +13,7 @@ import domain.repositories.RepositoryInterface;
  * Application service to orchestrate the sale process.
  * Handles validation, stock verification, stock deduction, and persistence.
  */
-public class RealizarVendaService {
+public class PerformSaleService {
     
     //#region Private Fields
     
@@ -26,12 +26,12 @@ public class RealizarVendaService {
     //#region Constructors
     
     /// <summary>
-    /// Constructor for RealizarVendaService
+    /// Constructor for PerformSaleService
     /// </summary>
     /// <param name="customerRepository">Customer repository</param>
     /// <param name="itemSaleRepository">ItemSale (stock) repository</param>
     /// <param name="saleRepository">Sale repository</param>
-    public RealizarVendaService(
+    public PerformSaleService(
             RepositoryInterface<Customer> customerRepository,
             RepositoryInterface<ItemSale> itemSaleRepository,
             RepositoryInterface<Sale> saleRepository) {
@@ -43,6 +43,53 @@ public class RealizarVendaService {
     //#endregion
     
     //#region Public Methods
+    
+    /// <summary>
+    /// Finds a sale by its ID
+    /// </summary>
+    /// <param name="saleId">Sale UUID</param>
+    /// <returns>Sale if found, null otherwise</returns>
+    /// <exception cref="RuntimeException">Thrown when an error occurs</exception>
+    /// <example>
+    /// Sale sale = service.findSaleById(saleId);
+    /// </example>
+    public Sale findSaleById(UUID saleId) throws RuntimeException {
+        
+        if (saleId == null)
+            throw new RuntimeException("Sale ID cannot be null");
+        
+        return saleRepository.findById(saleId);
+    }
+    
+    /// <summary>
+    /// Lists all sales for a specific customer
+    /// </summary>
+    /// <param name="customerId">Customer UUID</param>
+    /// <returns>List of sales for the customer</returns>
+    /// <exception cref="RuntimeException">Thrown when validation fails or error occurs</exception>
+    /// <example>
+    /// List<Sale> sales = service.listSalesByCustomer(customerId);
+    /// </example>
+    public List<Sale> listSalesByCustomer(UUID customerId) throws RuntimeException {
+        
+        if (customerId == null)
+            throw new RuntimeException("Customer ID cannot be null");
+        
+        // Validate customer exists
+        validateCustomer(customerId);
+        
+        // Get all sales and filter by customer
+        List<Sale> allSales = saleRepository.findAll();
+        List<Sale> customerSales = new ArrayList<>();
+        
+        for (Sale sale : allSales) {
+            if (sale.getCustomerId().equals(customerId)) {
+                customerSales.add(sale);
+            }
+        }
+        
+        return customerSales;
+    }
     
     /// <summary>
     /// Performs a sale transaction

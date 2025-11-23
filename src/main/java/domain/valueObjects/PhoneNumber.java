@@ -35,7 +35,7 @@ public final class PhoneNumber {
         if (value == null || value.isEmpty()) 
             throw new IllegalArgumentException("Phone number cannot be null or empty");
 
-        String phoneRegex = "^(\\+\\d{1,3}[- ]?)?\\d{10}$"; // Feito com AI
+        String phoneRegex = "^(\\+\\d{1,3}[- ]?)?\\d{10}$"; // Generated with AI
         
         if (!value.matches(phoneRegex)) 
             throw new IllegalArgumentException("Invalid phone number format");

@@ -1,6 +1,6 @@
 package domain.enums;
 
-public enum Country { // Mockado com AI
+public enum Country { // Generated with AI
     AFGHANISTAN,
     ALBANIA,
     ALGERIA,
