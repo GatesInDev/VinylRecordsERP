@@ -1,5 +1,7 @@
 package presentation;
 
+import application.services.*;
+import infrastructure.repositories.*;
 import infrastructure.teclado.Teclado;
 import infrastructure.video.Video;
 import presentation.features.*;
@@ -21,6 +23,9 @@ public class App {
     public static void main(String[] args) {
 
         boolean running = true;
+        ArtistService serviceArtist = new ArtistService(new ArtistRepository());
+        CustomerService serviceCustomer = new CustomerService(new CustomerRepository());
+        VinylRecordsService serviceVinylRecords = new VinylRecordsService(new VinylRecordsRepository(),serviceArtist);
 
         while (running) {
             Video.cabecalho("Vinyl Records ERP - Menu Básico");
@@ -37,20 +42,37 @@ public class App {
                 case "1":
                     
                     menu("Criação");
-                    menuCriar.switchCriar(Teclado.readString("Opção de Criação:"));
+                    menuCriar.switchCriar(Teclado.readString("Opção de Criação:"), 
+                    serviceArtist, 
+                    serviceCustomer, 
+                    serviceVinylRecords);
+                    Video.barraProgresso(100, 8);
+
                     break;
 
                 case "2":
                     menu("Listagem");
-                    menuListar.switchListar(Teclado.readString("Opção de Listagem:"));
+                    menuListar.switchListar(Teclado.readString("Opção de Listagem:"), 
+                    serviceArtist,
+                    serviceCustomer,
+                    serviceVinylRecords);
+                    Video.pausa();
                     break;
                 case "3":
                     menu("Atualização");
-                    menuAtualizar.switchAtualizar(Teclado.readString("Opção de Atualização:"));
+                    menuAtualizar.switchAtualizar(Teclado.readString("Opção de Atualização:"),
+                    serviceArtist, 
+                    serviceCustomer, 
+                    serviceVinylRecords);
+                    Video.barraProgresso(100, 8);
                     break;
                 case "4":
                     menu("Exclusão");
-                    menuDeletar.switchDeletar(Teclado.readString("Opção de Exclusão:"));
+                    menuDeletar.switchDeletar(Teclado.readString("Opção de Exclusão:"), 
+                    serviceArtist, 
+                    serviceCustomer,
+                    serviceVinylRecords);
+                    Video.barraProgresso(100, 8);
                     break;
                 case "0":
                     running = false;
