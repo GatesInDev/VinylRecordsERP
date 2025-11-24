@@ -1,7 +1,11 @@
 package domain.valueObjects;
 
-public final class PhoneNumber {
+import domain.exceptions.DomainExceptions;
+import java.io.Serializable;
+
+public final class PhoneNumber implements Serializable {
     
+
     //#region Private Fields
 
     private final String value;
@@ -33,12 +37,12 @@ public final class PhoneNumber {
     public static PhoneNumber createPhoneNumber(String value) {
 
         if (value == null || value.isEmpty()) 
-            throw new IllegalArgumentException("Telefone nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Telefone nao deve ser nulo ou vazio");
 
         String phoneRegex = "^(\\+\\d{1,3}[- ]?)?\\d{10}$"; // Feito com AI
         
         if (!value.matches(phoneRegex)) 
-            throw new IllegalArgumentException("Formato de telefone invalido");
+            throw new DomainExceptions("Formato de telefone invalido");
 
         return new PhoneNumber(value);
     }

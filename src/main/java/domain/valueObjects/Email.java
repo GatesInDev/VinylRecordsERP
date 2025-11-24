@@ -1,7 +1,12 @@
 package domain.valueObjects;
 
-public final class Email {
-    
+import domain.exceptions.DomainExceptions;
+import java.io.Serializable;
+
+public final class Email implements Serializable {
+
+
+
     //#region Private Fields
 
     private final String value;
@@ -33,12 +38,12 @@ public final class Email {
     public static Email createEmail(String value) {
 
         if (value == null || value.isEmpty()) 
-            throw new IllegalArgumentException("Email nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Email nao deve ser nulo ou vazio");
 
         String emailRegex = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"; // Feito com AI
         
         if (!value.matches(emailRegex)) 
-            throw new IllegalArgumentException("Formato de email invalido");
+            throw new DomainExceptions("Formato de email invalido");
 
         return new Email(value);
     }

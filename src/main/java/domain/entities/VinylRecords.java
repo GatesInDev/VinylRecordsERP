@@ -1,5 +1,6 @@
 package domain.entities;
 
+import domain.exceptions.DomainExceptions;
 import java.time.Year;
 
 public class VinylRecords extends EntityBase {
@@ -77,22 +78,22 @@ public class VinylRecords extends EntityBase {
     public static VinylRecords createVinylRecord(String title, Year releaseDate, String genre, double price, int stockQuantity, Artist artist) {
         
         if (title == null || title.isEmpty()) 
-            throw new IllegalArgumentException("Titulo nao pode ser nulo ou vazio.");
+            throw new DomainExceptions("Titulo nao pode ser nulo ou vazio.");
         
         if (releaseDate == null) 
-            throw new IllegalArgumentException("Data de lancamento nao pode ser nula.");
+            throw new DomainExceptions("Data de lancamento nao pode ser nula.");
         
         if (genre == null) 
-            throw new IllegalArgumentException("Genero nao pode ser nulo.");
+            throw new DomainExceptions("Genero nao pode ser nulo.");
         
         if (price < 0) 
-            throw new IllegalArgumentException("Preco nao pode ser negativo.");
+            throw new DomainExceptions("Preco nao pode ser negativo.");
         
         if (stockQuantity < 0) 
-            throw new IllegalArgumentException("Quantidade em estoque nao pode ser negativa.");
+            throw new DomainExceptions("Quantidade em estoque nao pode ser negativa.");
         
         if (artist == null) 
-            throw new IllegalArgumentException("Artista nao pode ser nulo.");
+            throw new DomainExceptions("Artista nao pode ser nulo.");
         
         return new VinylRecords(title, releaseDate, genre, price, stockQuantity, artist);
     }
@@ -109,22 +110,22 @@ public class VinylRecords extends EntityBase {
     public void updateVinylRecords(String title, Year releaseDate, String genre, double price, int stockQuantity, Artist artist) {
         
         if (title == null || title.isEmpty())
-            throw new IllegalArgumentException("Titulo nao pode ser nulo ou vazio.");
+            throw new DomainExceptions("Titulo nao pode ser nulo ou vazio.");
         
         if (releaseDate == null)
-            throw new IllegalArgumentException("Data de lancamento nao pode ser nula.");
+            throw new DomainExceptions("Data de lancamento nao pode ser nula.");
         
         if (genre == null) 
-            throw new IllegalArgumentException("Genero nao pode ser nulo.");
+            throw new DomainExceptions("Genero nao pode ser nulo.");
         
         if (price < 0) 
-            throw new IllegalArgumentException("Preco nao pode ser negativo.");
+            throw new DomainExceptions("Preco nao pode ser negativo.");
         
         if (stockQuantity < 0) 
-            throw new IllegalArgumentException("Quantidade em estoque nao pode ser negativa.");
+            throw new DomainExceptions("Quantidade em estoque nao pode ser negativa.");
         
         if (artist == null) 
-            throw new IllegalArgumentException("Artista nao pode ser nulo.");
+            throw new DomainExceptions("Artista nao pode ser nulo.");
         
         this.title = title;
         this.releaseDate = releaseDate;
