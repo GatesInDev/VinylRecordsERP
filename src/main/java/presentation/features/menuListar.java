@@ -3,15 +3,14 @@ package presentation.features;
 import application.services.*;
 import domain.entities.*;
 import infrastructure.repositories.*;
+import infrastructure.video.Video;
 import java.util.List;
+
 
 public class menuListar {
 
-    public static void switchListar(String option) {
-        ArtistService serviceArtist = new ArtistService(new ArtistRepository());
-        CustomerService serviceCustomer = new CustomerService(new CustomerRepository());
-        VinylRecordsService serviceVinylRecords =new VinylRecordsService(new VinylRecordsRepository(), serviceArtist);
-
+    public static void switchListar(String option, ArtistService serviceArtist, CustomerService serviceCustomer, VinylRecordsService serviceVinylRecords) {
+        Video.barraProgresso(100, 12);
         switch (option) {
             case "1":
                 try {

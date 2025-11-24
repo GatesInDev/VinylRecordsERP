@@ -3,7 +3,6 @@ package presentation.features;
 import application.services.*;
 import domain.entities.*;
 import domain.valueObjects.*;
-import infrastructure.repositories.*;
 import infrastructure.teclado.Teclado;
 import java.time.Year;
 import java.util.UUID;
@@ -11,10 +10,7 @@ import java.util.UUID;
 
 public class menuAtualizar {
 
-    public static void switchAtualizar(String option) {
-        ArtistService serviceArtist = new ArtistService(new ArtistRepository());
-        CustomerService serviceCustomer = new CustomerService(new CustomerRepository());
-        VinylRecordsService serviceVinylRecords = new VinylRecordsService(new VinylRecordsRepository(),serviceArtist);
+    public static void switchAtualizar(String option, ArtistService serviceArtist, CustomerService serviceCustomer, VinylRecordsService serviceVinylRecords) {
 
         switch (option) {
             case "1" :

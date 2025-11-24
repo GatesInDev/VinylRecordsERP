@@ -12,14 +12,8 @@ import java.util.UUID;
 
 public class menuCriar {
 
-    public static void switchCriar(String option) {
-        ArtistService serviceArtist = new ArtistService(new ArtistRepository());
-        VinylRecordsService serviceVinylRecords =new VinylRecordsService(new VinylRecordsRepository(),serviceArtist);
-        CustomerService serviceCustomer = new CustomerService(new CustomerRepository());
+    public static void switchCriar(String option, ArtistService serviceArtist, CustomerService serviceCustomer, VinylRecordsService serviceVinylRecords) {
         
-
-
-
         switch (option) {
             case "1" :
                 Artist artist = Artist.createArtist(
