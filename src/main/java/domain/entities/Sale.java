@@ -1,39 +1,58 @@
 package domain.entities;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import domain.exceptions.DomainExceptions;
 
-/*
-  Sale estende EntityBase para ficar compatível com a camada de repositório
-  (EntityBase provê id e timestamps usados por RepositoryBase).
-*/
 public class Sale extends EntityBase {
-    private final List<ItemSale> itens;
 
-    public Sale() {
+    private Customer customer;
+    private VinylRecords vinylRecord;
+    private int quantity;
+    private double totalPrice;
+    
+
+    private Sale(Customer customer, VinylRecords vinylRecord, int quantity, double totalPrice) {
         super();
-        this.itens = new ArrayList<>();
+        this.customer = customer;
+        this.vinylRecord = vinylRecord;
+        this.quantity = quantity;
+        this.totalPrice = totalPrice;
+        
     }
-
-    // Se precisar, pode expor o id herdado através de getId() da EntityBase (não re-declare o campo)
-    // public UUID getId() { return super.getId(); }
-
-
-    public List<ItemSale> getItens() {
-        return Collections.unmodifiableList(itens);
-    }
-
-    public void adicionarItem(ItemSale item) {
-        if (item == null) throw new IllegalArgumentException("Item não pode ser nulo");
-        this.itens.add(item);
-    }
-
-    public Double getValorTotal() {
-        double total = 0.0;
-        for (ItemSale item : itens) {
-            total += item.getValorUnitario() * item.getQuantidade();
+    public static Sale createSale(
+            Customer customer,
+            VinylRecords vinylRecord,
+            int quantity) {
+        if (customer == null) {
+            throw new DomainExceptions("Customer cannot be null");
         }
-        return total;
+        if (vinylRecord == null) {
+            throw new DomainExceptions("VinylRecord cannot be null");
+        }
+        if (quantity <= 0) {
+            throw new DomainExceptions("Quantity must be greater than zero");
+        }
+        
+        Sale sale = new Sale(customer, vinylRecord, quantity, vinylRecord.getPrice() * quantity);
+        
+        return sale; 
     }
+    public Customer getCustomer() {
+        return customer;
+    }
+    public VinylRecords getVinylRecords() {
+        return vinylRecord;
+    }
+    public int getQuantity() {
+        return quantity;
+    }
+    public double getTotalPrice() {
+        return totalPrice;
+    }
+    @Override
+    public String toString() {
+        return "Sale{" + "id=" + getId() + ", customer=" + customer +", vinylRecord=" + vinylRecord +", quantity=" + quantity +", totalPrice=" + totalPrice +'}';
+    }
+
+
+
 }

@@ -1,5 +1,6 @@
 package domain.entities;
 
+import domain.exceptions.DomainExceptions;
 import domain.valueObjects.Email;
 import domain.valueObjects.PhoneNumber;
 
@@ -58,13 +59,13 @@ public class Customer extends EntityBase {
     public static Customer createCustomer(String name, Email email, PhoneNumber phoneNumber) {
 
         if (name == null || name.isEmpty()) 
-            throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Nome nao deve ser nulo ou vazio");
 
         if (email == null || email.toString().isEmpty())
-            throw new IllegalArgumentException("Email nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Email nao deve ser nulo ou vazio");
 
         if (phoneNumber == null || phoneNumber.toString().isEmpty())
-            throw new IllegalArgumentException("Telefone nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Telefone nao deve ser nulo ou vazio");
 
         return new Customer(name, email, phoneNumber);
     }
@@ -83,13 +84,13 @@ public class Customer extends EntityBase {
     public void updateCustomer(String name, Email email, PhoneNumber phoneNumber) {
 
         if (name == null || name.isEmpty()) 
-            throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Nome nao deve ser nulo ou vazio");
 
         if (email == null || email.toString().isEmpty())
-            throw new IllegalArgumentException("Email nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Email nao deve ser nulo ou vazio");
 
         if (phoneNumber == null || phoneNumber.toString().isEmpty())
-            throw new IllegalArgumentException("Telefone nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Telefone nao deve ser nulo ou vazio");
 
         this.name = name;
         this.email = email;

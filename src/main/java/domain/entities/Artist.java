@@ -1,5 +1,6 @@
 package domain.entities;
 
+import domain.exceptions.DomainExceptions;
 
 public class Artist extends EntityBase {
     
@@ -49,10 +50,10 @@ public class Artist extends EntityBase {
     public static Artist createArtist(String name, String country) {
 
         if (name == null || name.isEmpty()) 
-            throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Nome nao deve ser nulo ou vazio");
 
         if (country == null || country.toString().isEmpty())
-            throw new IllegalArgumentException("Pais nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Pais nao deve ser nulo ou vazio");
 
         return new Artist(name, country);
     }
@@ -70,10 +71,10 @@ public class Artist extends EntityBase {
     public void updateArtist(String name, String country) {
 
         if (name == null || name.isEmpty()) 
-            throw new IllegalArgumentException("Nome nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Nome nao deve ser nulo ou vazio");
 
         if (country == null || country.toString().isEmpty())
-            throw new IllegalArgumentException("Pais nao deve ser nulo ou vazio");
+            throw new DomainExceptions("Pais nao deve ser nulo ou vazio");
 
         this.name = name;
         this.country = country;

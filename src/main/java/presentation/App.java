@@ -10,6 +10,14 @@ import presentation.features.*;
  */
 public class App {
 
+    public static void menu(String tipagem) {
+        Video.cabecalho("Menu de " + tipagem);
+        Video.mensagem("1 - ARTISTA");
+        Video.mensagem("2 - CLIENTE");
+        Video.mensagem("3 - DISCO DE VINIL");
+        Video.mensagem("4- PEDIDO");
+    }
+
     public static void main(String[] args) {
 
         boolean running = true;
@@ -27,17 +35,22 @@ public class App {
             String option = Teclado.readString();
             switch (option) {
                 case "1":
-                    menuCriar.switchCriar(Teclado.readString("Teste:"));
+                    
+                    menu("Criação");
+                    menuCriar.switchCriar(Teclado.readString("Opção de Criação:"));
                     break;
 
                 case "2":
-                    menuListar.switchListar(Teclado.readString("Teste:"));
+                    menu("Listagem");
+                    menuListar.switchListar(Teclado.readString("Opção de Listagem:"));
                     break;
                 case "3":
-                    menuAtualizar.switchAtualizar(Teclado.readString("Teste:"));
+                    menu("Atualização");
+                    menuAtualizar.switchAtualizar(Teclado.readString("Opção de Atualização:"));
                     break;
                 case "4":
-                    menuDeletar.switchDeletar(Teclado.readString("Teste:"));
+                    menu("Exclusão");
+                    menuDeletar.switchDeletar(Teclado.readString("Opção de Exclusão:"));
                     break;
                 case "0":
                     running = false;
